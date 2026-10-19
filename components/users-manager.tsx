@@ -97,19 +97,25 @@ export function UsersManager({ currentUserId, profiles }: UsersManagerProps) {
 
   return (
     <div className="flex flex-col gap-6">
-      <Card>
+      <Card className="reveal reveal-delay-1">
         <CardHeader>
-          <CardTitle className="text-base">Invite teammate</CardTitle>
+          <p className="eyebrow">Access</p>
+          <CardTitle className="mt-1 text-base">Invite teammate</CardTitle>
         </CardHeader>
         <CardContent>
           <form action={inviteAction} className="flex flex-col gap-4">
             <div className="grid gap-4 sm:grid-cols-2">
-              <TextField isRequired name="email" type="email">
-                <Label>Email</Label>
+              <TextField
+                isRequired
+                className="flex flex-col gap-2"
+                name="email"
+                type="email"
+              >
+                <Label className="mono-label">Email</Label>
                 <Input placeholder="teammate@example.com" />
               </TextField>
-              <TextField name="full_name">
-                <Label>Full name</Label>
+              <TextField className="flex flex-col gap-2" name="full_name">
+                <Label className="mono-label">Full name</Label>
                 <Input placeholder="Optional" />
               </TextField>
             </div>
@@ -124,12 +130,18 @@ export function UsersManager({ currentUserId, profiles }: UsersManagerProps) {
             </Checkbox>
 
             {inviteState.message ? (
-              <p className="text-sm text-danger" role="alert">
+              <p
+                className="rounded-lg border border-danger/40 bg-danger-soft px-3 py-2 text-sm text-danger"
+                role="alert"
+              >
                 {inviteState.message}
               </p>
             ) : null}
             {inviteState.success ? (
-              <p className="text-sm text-success" role="status">
+              <p
+                className="rounded-lg border border-success/40 bg-success-soft px-3 py-2 text-sm text-success-soft-foreground"
+                role="status"
+              >
                 {inviteState.success}
               </p>
             ) : null}
@@ -145,9 +157,10 @@ export function UsersManager({ currentUserId, profiles }: UsersManagerProps) {
         </CardContent>
       </Card>
 
-      <Card>
+      <Card className="reveal reveal-delay-2">
         <CardHeader>
-          <CardTitle className="text-base">
+          <p className="eyebrow">Workspace</p>
+          <CardTitle className="mt-1 text-base">
             Members ({profiles.length})
           </CardTitle>
         </CardHeader>
@@ -175,7 +188,9 @@ export function UsersManager({ currentUserId, profiles }: UsersManagerProps) {
                   <p className="truncate font-medium">
                     {profile.full_name || profile.email}
                   </p>
-                  <p className="truncate text-sm text-muted">{profile.email}</p>
+                  <p className="truncate font-mono text-[10px] uppercase tracking-[0.1em] text-muted">
+                    {profile.email}
+                  </p>
                 </div>
 
                 <div className="flex items-center gap-2">

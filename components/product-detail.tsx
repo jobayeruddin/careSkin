@@ -41,8 +41,8 @@ interface ProductDetailProps {
 
 function FinancialRow({ label, value }: { label: string; value: string }) {
   return (
-    <div className="flex items-center justify-between gap-3 py-1.5">
-      <span className="text-muted">{label}</span>
+    <div className="flex items-center justify-between gap-3 py-2">
+      <span className="mono-label">{label}</span>
       <span className="font-medium tabular-nums">{value}</span>
     </div>
   );
@@ -79,18 +79,19 @@ export function ProductDetail({
   };
 
   return (
-    <div className="flex flex-col gap-6 py-8">
+    <div className="ambient-glow flex flex-col gap-7 py-10 lg:py-12">
       {notice ? (
         <p
-          className="rounded-xl border border-danger/50 bg-danger/10 px-4 py-3 text-sm text-danger"
+          className="rounded-lg border border-danger/40 bg-danger-soft px-4 py-3 text-sm text-danger"
           role="alert"
         >
           {notice}
         </p>
       ) : null}
 
-      <div className="flex flex-wrap items-start justify-between gap-4">
-        <div className="flex flex-col gap-2">
+      <div className="reveal flex flex-wrap items-start justify-between gap-5">
+        <div className="flex flex-col gap-3">
+          <p className="eyebrow">Catalog / Product detail</p>
           <div className="flex flex-wrap items-center gap-2">
             <Chip color={product.status === "active" ? "success" : "warning"}>
               <ChipLabel>{product.status}</ChipLabel>
@@ -101,8 +102,8 @@ export function ProductDetail({
               </Chip>
             ) : null}
           </div>
-          <h1 className="text-2xl font-semibold">{product.name}</h1>
-          <p className="text-muted">
+          <h1 className="page-title">{product.name}</h1>
+          <p className="font-mono text-[11px] uppercase tracking-[0.12em] text-muted">
             {product.brand ?? "Unbranded"} · SKU {product.sku}
           </p>
         </div>
@@ -126,11 +127,12 @@ export function ProductDetail({
       <div className="grid gap-6 lg:grid-cols-2">
         <Card>
           <CardHeader>
-            <CardTitle className="text-base">Images</CardTitle>
+            <p className="eyebrow">Media</p>
+            <CardTitle className="mt-1 text-base">Images</CardTitle>
           </CardHeader>
           <CardContent className="flex flex-col gap-4">
             {images.length === 0 ? (
-              <div className="rounded-xl border border-dashed border-separator p-8 text-center text-sm text-muted">
+              <div className="rounded-lg border border-dashed border-separator p-8 text-center text-sm text-muted">
                 No images yet.
               </div>
             ) : (
@@ -138,9 +140,9 @@ export function ProductDetail({
                 {images.map(({ image, url }, index) => (
                   <li
                     key={image.id}
-                    className="flex flex-col gap-2 rounded-xl border border-separator p-2"
+                    className="flex flex-col gap-2 rounded-lg border border-separator bg-surface-secondary/50 p-2"
                   >
-                    <div className="relative aspect-square overflow-hidden rounded-lg bg-surface">
+                    <div className="relative aspect-square overflow-hidden rounded-md bg-surface">
                       {url ? (
                         <Image
                           fill
@@ -254,7 +256,7 @@ export function ProductDetail({
                 key={images.length}
                 multiple
                 accept="image/png,image/jpeg,image/webp,image/gif"
-                className="block w-full text-sm file:mr-3 file:rounded-xl file:border-0 file:bg-surface file:px-4 file:py-2 file:text-sm"
+                className="file-input"
                 name="images"
                 type="file"
               />
@@ -283,7 +285,10 @@ export function ProductDetail({
         <div className="flex flex-col gap-6">
           <Card>
             <CardHeader>
-              <CardTitle className="text-base">Financial details</CardTitle>
+              <p className="eyebrow">Commercials</p>
+              <CardTitle className="mt-1 text-base">
+                Financial details
+              </CardTitle>
             </CardHeader>
             <CardContent>
               {adminMode ? (
@@ -336,13 +341,14 @@ export function ProductDetail({
 
           <Card>
             <CardHeader>
-              <CardTitle className="text-base">About</CardTitle>
+              <p className="eyebrow">Record</p>
+              <CardTitle className="mt-1 text-base">About</CardTitle>
             </CardHeader>
-            <CardContent className="flex flex-col gap-3 text-sm">
-              <p className="whitespace-pre-wrap text-foreground">
+            <CardContent className="flex flex-col gap-4 text-sm">
+              <p className="whitespace-pre-wrap leading-6 text-foreground">
                 {product.description || "No description."}
               </p>
-              <div className="flex flex-col gap-1 text-xs text-muted">
+              <div className="flex flex-col gap-1.5 border-t border-separator pt-3 font-mono text-[10px] uppercase tracking-[0.1em] text-muted">
                 <span>
                   Created {new Date(product.created_at).toLocaleString()}
                 </span>

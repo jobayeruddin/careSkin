@@ -20,12 +20,6 @@ import {
 
 const initialState: ProductFormState = { message: null, success: null };
 
-const selectClass =
-  "h-10 w-full rounded-xl border border-separator bg-background px-3 text-sm outline-none focus:border-accent";
-
-const numberInput =
-  "h-10 w-full rounded-xl border border-separator bg-background px-3 text-sm outline-none focus:border-accent [appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none";
-
 interface ProductFormProps {
   categories: Category[];
   product?: Product;
@@ -38,34 +32,53 @@ export function ProductForm({ categories, product }: ProductFormProps) {
   );
 
   return (
-    <form action={formAction} className="flex flex-col gap-6">
+    <form action={formAction} className="flex flex-col gap-5">
       {product ? (
         <input name="product_id" type="hidden" value={product.id} />
       ) : null}
 
-      <section className="flex flex-col gap-4 rounded-2xl border border-separator p-4 sm:p-6">
-        <h2 className="font-semibold">Basics</h2>
+      <section className="panel panel-pad reveal reveal-delay-1 flex flex-col gap-5">
+        <div>
+          <p className="eyebrow">01 / Basics</p>
+          <h2 className="mt-1 text-lg font-medium tracking-[-0.02em]">
+            Product identity
+          </h2>
+        </div>
 
         <div className="grid gap-4 sm:grid-cols-2">
-          <TextField isRequired name="name">
-            <Label>Product name</Label>
-            <Input defaultValue={product?.name} name="name" />
+          <TextField
+            isRequired
+            className="flex flex-col gap-2"
+            defaultValue={product?.name}
+            name="name"
+          >
+            <Label className="mono-label">Product name</Label>
+            <Input />
           </TextField>
 
-          <TextField isRequired name="sku">
-            <Label>SKU</Label>
-            <Input defaultValue={product?.sku} name="sku" />
+          <TextField
+            isRequired
+            className="flex flex-col gap-2"
+            defaultValue={product?.sku}
+            name="sku"
+          >
+            <Label className="mono-label">SKU</Label>
+            <Input />
           </TextField>
 
-          <TextField name="brand">
-            <Label>Brand</Label>
-            <Input defaultValue={product?.brand ?? ""} name="brand" />
+          <TextField
+            className="flex flex-col gap-2"
+            defaultValue={product?.brand ?? ""}
+            name="brand"
+          >
+            <Label className="mono-label">Brand</Label>
+            <Input />
           </TextField>
 
-          <label className="flex flex-col gap-1 text-sm">
-            <span className="text-muted">Category</span>
+          <label className="flex flex-col gap-2">
+            <span className="mono-label">Category</span>
             <select
-              className={selectClass}
+              className="select-base"
               defaultValue={product?.category_id ?? ""}
               name="category_id"
             >
@@ -79,30 +92,35 @@ export function ProductForm({ categories, product }: ProductFormProps) {
           </label>
         </div>
 
-        <TextField name="description">
-          <Label>Description</Label>
-          <TextArea
-            defaultValue={product?.description ?? ""}
-            name="description"
-            rows={4}
-          />
+        <TextField
+          className="flex flex-col gap-2"
+          defaultValue={product?.description ?? ""}
+          name="description"
+        >
+          <Label className="mono-label">Description</Label>
+          <TextArea rows={4} />
         </TextField>
       </section>
 
-      <section className="flex flex-col gap-4 rounded-2xl border border-separator p-4 sm:p-6">
-        <div className="flex items-center justify-between gap-2">
-          <h2 className="font-semibold">Pricing</h2>
-          <span className="text-xs text-muted">
-            Internal — shown in Admin Mode
+      <section className="panel panel-pad reveal reveal-delay-2 flex flex-col gap-5">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <p className="eyebrow">02 / Pricing</p>
+            <h2 className="mt-1 text-lg font-medium tracking-[-0.02em]">
+              Commercials
+            </h2>
+          </div>
+          <span className="rounded-full border border-separator px-2.5 py-1 font-mono text-[9px] font-semibold uppercase tracking-[0.12em] text-muted">
+            Admin Mode only
           </span>
         </div>
 
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          <label className="flex flex-col gap-1 text-sm">
-            <span className="text-muted">Buying cost *</span>
+          <label className="flex flex-col gap-2">
+            <span className="mono-label">Buying cost *</span>
             <input
               required
-              className={numberInput}
+              className="number-input"
               defaultValue={product?.cost_price ?? ""}
               min={0}
               name="cost_price"
@@ -111,11 +129,11 @@ export function ProductForm({ categories, product }: ProductFormProps) {
             />
           </label>
 
-          <label className="flex flex-col gap-1 text-sm">
-            <span className="text-muted">Minimum selling price *</span>
+          <label className="flex flex-col gap-2">
+            <span className="mono-label">Minimum selling price *</span>
             <input
               required
-              className={numberInput}
+              className="number-input"
               defaultValue={product?.min_price ?? ""}
               min={0}
               name="min_price"
@@ -124,11 +142,11 @@ export function ProductForm({ categories, product }: ProductFormProps) {
             />
           </label>
 
-          <label className="flex flex-col gap-1 text-sm">
-            <span className="text-muted">Maximum selling price *</span>
+          <label className="flex flex-col gap-2">
+            <span className="mono-label">Maximum selling price *</span>
             <input
               required
-              className={numberInput}
+              className="number-input"
               defaultValue={product?.max_price ?? ""}
               min={0}
               name="max_price"
@@ -137,11 +155,11 @@ export function ProductForm({ categories, product }: ProductFormProps) {
             />
           </label>
 
-          <label className="flex flex-col gap-1 text-sm">
-            <span className="text-muted">Recommended price *</span>
+          <label className="flex flex-col gap-2">
+            <span className="mono-label">Recommended price *</span>
             <input
               required
-              className={numberInput}
+              className="number-input"
               defaultValue={product?.recommended_price ?? ""}
               min={0}
               name="recommended_price"
@@ -150,10 +168,10 @@ export function ProductForm({ categories, product }: ProductFormProps) {
             />
           </label>
 
-          <label className="flex flex-col gap-1 text-sm">
-            <span className="text-muted">Promotional price (optional)</span>
+          <label className="flex flex-col gap-2">
+            <span className="mono-label">Promotional price (optional)</span>
             <input
-              className={numberInput}
+              className="number-input"
               defaultValue={product?.promo_price ?? ""}
               min={0}
               name="promo_price"
@@ -163,10 +181,10 @@ export function ProductForm({ categories, product }: ProductFormProps) {
           </label>
 
           {product ? (
-            <label className="flex flex-col gap-1 text-sm">
-              <span className="text-muted">Status</span>
+            <label className="flex flex-col gap-2">
+              <span className="mono-label">Status</span>
               <select
-                className={selectClass}
+                className="select-base"
                 defaultValue={product.status}
                 name="status"
               >
@@ -179,16 +197,21 @@ export function ProductForm({ categories, product }: ProductFormProps) {
       </section>
 
       {!product ? (
-        <section className="flex flex-col gap-4 rounded-2xl border border-separator p-4 sm:p-6">
-          <h2 className="font-semibold">Images</h2>
-          <p className="text-sm text-muted">
+        <section className="panel panel-pad reveal reveal-delay-3 flex flex-col gap-4">
+          <div>
+            <p className="eyebrow">03 / Images</p>
+            <h2 className="mt-1 text-lg font-medium tracking-[-0.02em]">
+              Product photography
+            </h2>
+          </div>
+          <p className="text-sm leading-6 text-muted">
             Select one or more photos. The first becomes the primary image; you
             can reorder later on the product page.
           </p>
           <input
             multiple
             accept="image/png,image/jpeg,image/webp,image/gif"
-            className="block w-full text-sm file:mr-3 file:rounded-xl file:border-0 file:bg-surface file:px-4 file:py-2 file:text-sm"
+            className="file-input"
             name="images"
             type="file"
           />
@@ -196,17 +219,23 @@ export function ProductForm({ categories, product }: ProductFormProps) {
       ) : null}
 
       {state.message ? (
-        <p className="text-sm text-danger" role="alert">
+        <p
+          className="rounded-lg border border-danger/40 bg-danger-soft px-3 py-2 text-sm text-danger"
+          role="alert"
+        >
           {state.message}
         </p>
       ) : null}
       {state.success ? (
-        <p className="text-sm text-success" role="status">
+        <p
+          className="rounded-lg border border-success/40 bg-success-soft px-3 py-2 text-sm text-success-soft-foreground"
+          role="status"
+        >
           {state.success}
         </p>
       ) : null}
 
-      <div className="flex items-center gap-3">
+      <div className="flex flex-wrap items-center gap-3">
         <Button isDisabled={pending} type="submit">
           {pending ? (
             <Spinner size="sm" />
@@ -216,7 +245,9 @@ export function ProductForm({ categories, product }: ProductFormProps) {
             "Create product"
           )}
         </Button>
-        <span className="text-xs text-muted">* required</span>
+        <span className="font-mono text-[10px] uppercase tracking-[0.12em] text-muted">
+          * required
+        </span>
       </div>
     </form>
   );

@@ -27,10 +27,11 @@ export default async function EditProductPage({
   if (!product) notFound();
 
   return (
-    <div className="flex flex-col gap-6 py-8">
-      <div>
-        <h1 className="text-2xl font-semibold">Edit product</h1>
-        <p className="text-muted">{product.name}</p>
+    <div className="ambient-glow flex flex-col gap-7 py-10 lg:py-12">
+      <div className="reveal">
+        <p className="eyebrow">Catalog / Edit</p>
+        <h1 className="page-title mt-2">Edit product</h1>
+        <p className="page-subtitle mt-2">{product.name}</p>
       </div>
 
       <ProductForm categories={categories ?? []} product={product} />

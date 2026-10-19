@@ -61,16 +61,17 @@ export default async function ProductsPage() {
   });
 
   return (
-    <div className="flex flex-col gap-6 py-8">
-      <div className="flex flex-wrap items-center justify-between gap-4">
+    <div className="ambient-glow flex flex-col gap-7 py-10 lg:py-12">
+      <div className="reveal flex flex-wrap items-end justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-semibold">Products</h1>
-          <p className="text-muted">{items.length} in catalog</p>
+          <p className="eyebrow">Catalog / Products</p>
+          <h1 className="page-title mt-2">Products</h1>
+          <p className="page-subtitle mt-2">
+            {items.length} product{items.length === 1 ? "" : "s"} in the
+            workspace catalog.
+          </p>
         </div>
-        <NextLink
-          className="rounded-xl bg-accent px-4 py-2 text-sm font-medium text-background transition-opacity hover:opacity-90"
-          href="/products/new"
-        >
+        <NextLink className="btn-primary" href="/products/new">
           New product
         </NextLink>
       </div>

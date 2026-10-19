@@ -13,10 +13,11 @@ export default async function UsersPage() {
     .order("created_at", { ascending: true });
 
   return (
-    <div className="flex flex-col gap-6 py-8">
-      <div>
-        <h1 className="text-2xl font-semibold">Team</h1>
-        <p className="text-sm text-muted">
+    <div className="ambient-glow flex flex-col gap-7 py-10 lg:py-12">
+      <div className="reveal">
+        <p className="eyebrow">Settings / Team</p>
+        <h1 className="page-title mt-2">Team</h1>
+        <p className="page-subtitle mt-2">
           Invite teammates and manage roles. Only supervisors see this page.
         </p>
       </div>

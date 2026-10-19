@@ -22,20 +22,21 @@ export const ThemeSwitch: FC<ThemeSwitchProps> = ({ className }) => {
     setIsMounted(true);
   }, []);
 
-  if (!isMounted) return <div aria-hidden className="w-6 h-6" />;
+  if (!isMounted) return <div aria-hidden className="size-10" />;
 
   return (
     <button
       aria-label={`Switch to ${isLight ? "dark" : "light"} mode`}
       className={clsx(
-        "px-px transition-opacity hover:opacity-80 cursor-pointer",
-        "inline-flex items-center justify-center",
-        "w-auto h-auto bg-transparent rounded-lg text-muted",
+        "inline-flex size-10 cursor-pointer items-center justify-center rounded-lg border border-separator bg-surface text-muted transition-colors",
+        "hover:border-accent-strong hover:bg-surface-secondary hover:text-foreground",
+        "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-2 focus-visible:ring-offset-background",
         className,
       )}
+      type="button"
       onClick={handleToggle}
     >
-      {isLight ? <SunFilledIcon size={22} /> : <MoonFilledIcon size={22} />}
+      {isLight ? <SunFilledIcon size={18} /> : <MoonFilledIcon size={18} />}
     </button>
   );
 };

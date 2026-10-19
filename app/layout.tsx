@@ -5,7 +5,7 @@ import clsx from "clsx";
 import { Providers } from "./providers";
 
 import { siteConfig } from "@/config/site";
-import { fontSans } from "@/config/fonts";
+import { fontMono, fontSans } from "@/config/fonts";
 import { Navbar } from "@/components/navbar";
 import { AdminModeProvider } from "@/components/admin-mode";
 import { getCurrentProfile } from "@/lib/session";
@@ -23,8 +23,8 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = {
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "white" },
-    { media: "(prefers-color-scheme: dark)", color: "black" },
+    { media: "(prefers-color-scheme: light)", color: "#F5F5F1" },
+    { media: "(prefers-color-scheme: dark)", color: "#191C21" },
   ],
 };
 
@@ -40,13 +40,20 @@ export default async function RootLayout({
       <head />
       <body
         className={clsx(
-          "min-h-screen text-foreground bg-background font-sans antialiased",
+          "min-h-screen bg-background font-sans text-foreground antialiased",
           fontSans.variable,
+          fontMono.variable,
         )}
       >
-        <Providers themeProps={{ attribute: "class", defaultTheme: "dark" }}>
+        <Providers
+          themeProps={{
+            attribute: "class",
+            defaultTheme: "dark",
+            enableSystem: false,
+          }}
+        >
           <AdminModeProvider>
-            <div className="relative flex flex-col h-screen">
+            <div className="relative flex min-h-screen flex-col">
               <Navbar
                 user={
                   profile
@@ -58,7 +65,12 @@ export default async function RootLayout({
                     : null
                 }
               />
-              <main className="container mx-auto max-w-7xl pt-16 px-6 flex-grow">
+              <main
+                className={clsx(
+                  "flex-grow",
+                  profile && "container mx-auto max-w-7xl px-6",
+                )}
+              >
                 {children}
               </main>
             </div>

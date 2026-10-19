@@ -30,8 +30,10 @@ export interface NavbarUser {
 
 const linkClass = (active: boolean) =>
   clsx(
-    "text-foreground hover:text-accent transition-colors",
-    active && "text-accent font-medium",
+    "relative font-mono text-[11px] font-semibold uppercase tracking-[0.14em] transition-colors",
+    active ? "text-foreground" : "text-muted hover:text-foreground",
+    active &&
+      "after:absolute after:-bottom-2 after:left-0 after:h-px after:w-full after:bg-accent",
   );
 
 export const Navbar = ({ user }: { user: NavbarUser | null }) => {
@@ -55,14 +57,23 @@ export const Navbar = ({ user }: { user: NavbarUser | null }) => {
   };
 
   return (
-    <nav className="sticky top-0 z-40 w-full border-b border-separator bg-background/70 backdrop-blur-lg">
-      <header className="mx-auto flex h-16 max-w-[1280px] items-center justify-between gap-4 px-6">
-        <div className="flex items-center gap-6">
-          <NextLink className="flex items-center gap-2" href="/dashboard">
-            <Logo />
-            <p className="font-bold">careSkin</p>
+    <nav className="sticky top-0 z-40 w-full border-b border-separator bg-background/80 backdrop-blur-xl">
+      <header className="mx-auto flex h-16 max-w-[1280px] items-center justify-between gap-4 px-4 sm:px-6">
+        <div className="flex min-w-0 items-center gap-5 lg:gap-8">
+          <NextLink className="flex items-center gap-2.5" href="/dashboard">
+            <span className="flex size-8 items-center justify-center rounded-lg border border-accent/30 bg-accent-soft text-accent-strong">
+              <Logo size={20} />
+            </span>
+            <span className="min-w-0">
+              <span className="block text-sm font-semibold leading-none">
+                careSkin
+              </span>
+              <span className="mt-1 block font-mono text-[9px] uppercase tracking-[0.16em] text-muted">
+                Private catalog
+              </span>
+            </span>
           </NextLink>
-          <ul className="hidden lg:flex gap-4">
+          <ul className="hidden items-center gap-6 lg:flex">
             {siteConfig.navItems.map((item) => (
               <li key={item.href}>
                 <NextLink
@@ -79,12 +90,35 @@ export const Navbar = ({ user }: { user: NavbarUser | null }) => {
         <div className="flex items-center gap-2">
           <ThemeSwitch />
           <Dropdown>
-            <Dropdown.Trigger>
-              <Button aria-label="Account menu" variant="secondary">
-                <Avatar>
-                  <AvatarFallback>{initials}</AvatarFallback>
-                </Avatar>
-              </Button>
+            <Dropdown.Trigger
+              aria-label="Account menu"
+              className="inline-flex h-10 items-center gap-2 rounded-full border border-separator bg-surface px-1.5 pr-2.5 text-left transition-colors hover:border-accent-strong hover:bg-surface-secondary"
+            >
+              <Avatar size="sm">
+                <AvatarFallback>{initials}</AvatarFallback>
+              </Avatar>
+              <span className="hidden min-w-0 sm:block">
+                <span className="block max-w-32 truncate text-xs font-medium">
+                  {user.fullName || user.email}
+                </span>
+                <span className="block font-mono text-[9px] uppercase tracking-[0.14em] text-muted">
+                  {user.role}
+                </span>
+              </span>
+              <svg
+                aria-hidden
+                className="size-3.5 text-muted"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  d="m6 9 6 6 6-6"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  strokeWidth={2}
+                />
+              </svg>
             </Dropdown.Trigger>
             <Dropdown.Popover>
               <Dropdown.Menu aria-label="Account">
@@ -112,10 +146,13 @@ export const Navbar = ({ user }: { user: NavbarUser | null }) => {
           </Dropdown>
 
           <Drawer state={drawerState}>
-            <Drawer.Trigger aria-label="Open menu" className="p-2 sm:hidden">
+            <Drawer.Trigger
+              aria-label="Open menu"
+              className="inline-flex size-10 items-center justify-center rounded-lg border border-separator bg-surface text-foreground transition-colors hover:border-accent-strong hover:bg-surface-secondary sm:hidden"
+            >
               <svg
                 aria-hidden
-                className="h-6 w-6"
+                className="h-5 w-5"
                 fill="none"
                 stroke="currentColor"
                 viewBox="0 0 24 24"
@@ -134,14 +171,17 @@ export const Navbar = ({ user }: { user: NavbarUser | null }) => {
                   <Drawer.Handle />
                   <Drawer.CloseTrigger />
                   <Drawer.Header>
-                    <Drawer.Heading>Menu</Drawer.Heading>
+                    <p className="eyebrow">Navigation</p>
+                    <Drawer.Heading className="mt-1 text-xl font-medium">
+                      careSkin
+                    </Drawer.Heading>
                   </Drawer.Header>
                   <Drawer.Body>
                     <ul className="flex flex-col gap-1">
                       {menuItems.map((item) => (
                         <li key={item.href}>
                           <Button
-                            className="w-full justify-start"
+                            className="w-full justify-start rounded-lg"
                             variant="ghost"
                             onPress={() => navigate(item.href)}
                           >

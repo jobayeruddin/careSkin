@@ -29,35 +29,46 @@ export function ProductCard({ item }: { item: CatalogItem }) {
   const { product, imageUrl, categoryName } = item;
 
   return (
-    <Card className="w-full">
-      <NextLink className="group block" href={`/products/${product.id}`}>
-        <div className="relative aspect-square w-full overflow-hidden rounded-t-2xl bg-surface">
-          {imageUrl ? (
-            <Image
-              fill
-              alt={product.name}
-              className="object-cover transition-transform group-hover:scale-[1.02]"
-              sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-              src={imageUrl}
-            />
-          ) : (
-            <div className="flex h-full w-full items-center justify-center text-sm text-muted">
+    <Card className="hover-lift group w-full overflow-hidden p-0">
+      <NextLink
+        className="relative block aspect-square w-full overflow-hidden bg-surface-secondary"
+        href={`/products/${product.id}`}
+      >
+        {imageUrl ? (
+          <Image
+            fill
+            alt={product.name}
+            className="object-cover transition-transform duration-500 ease-out group-hover:scale-[1.035]"
+            sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+            src={imageUrl}
+          />
+        ) : (
+          <div className="flex h-full w-full flex-col items-center justify-center gap-2 text-muted">
+            <span className="font-mono text-[10px] uppercase tracking-[0.16em]">
               No image
-            </div>
-          )}
-          {product.status === "archived" ? (
-            <div className="absolute left-2 top-2">
-              <Chip color="warning">
-                <ChipLabel>Archived</ChipLabel>
-              </Chip>
-            </div>
-          ) : null}
-        </div>
+            </span>
+          </div>
+        )}
+        <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/35 via-transparent to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
+        {product.status === "archived" ? (
+          <div className="absolute left-3 top-3">
+            <Chip color="warning">
+              <ChipLabel>Archived</ChipLabel>
+            </Chip>
+          </div>
+        ) : (
+          <div className="absolute right-3 top-3 flex items-center gap-1.5 rounded-full border border-white/15 bg-black/45 px-2 py-1 backdrop-blur">
+            <span className="size-1.5 rounded-full bg-accent" />
+            <span className="font-mono text-[9px] font-semibold uppercase tracking-[0.12em] text-white">
+              Active
+            </span>
+          </div>
+        )}
       </NextLink>
 
-      <CardHeader className="flex-col items-start gap-1">
+      <CardHeader className="flex-col items-start gap-1 px-5 pb-0 pt-4">
         <NextLink href={`/products/${product.id}`}>
-          <h3 className="text-base font-semibold hover:text-accent">
+          <h3 className="text-base font-semibold tracking-[-0.02em] transition-colors group-hover:text-accent-strong">
             {product.name}
           </h3>
         </NextLink>
@@ -67,11 +78,13 @@ export function ProductCard({ item }: { item: CatalogItem }) {
         </p>
       </CardHeader>
 
-      <CardContent className="flex flex-col gap-2">
-        <p className="text-xs text-muted">SKU {product.sku}</p>
+      <CardContent className="flex flex-col gap-3 px-5 pb-5">
+        <p className="font-mono text-[10px] font-semibold uppercase tracking-[0.12em] text-muted">
+          SKU {product.sku}
+        </p>
 
         {adminMode ? (
-          <div className="flex flex-col gap-1.5 border-t border-separator pt-2 text-sm">
+          <div className="flex flex-col gap-1.5 border-t border-separator pt-3 text-sm">
             <FinancialRow
               label="Cost"
               value={formatMoney(product.cost_price)}

@@ -40,11 +40,9 @@ const COLLAGE_MAX = 4;
 // (canvas − 2×96 padding − 64 gap) ÷ 2 columns
 const SQUARE_CELL = (CANVAS_W - 192 - 64) / 2;
 
-const inputClass =
-  "h-10 w-full rounded-xl border border-separator bg-background px-3 text-sm outline-none focus:border-accent [appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none";
+const inputClass = "number-input";
 
-const selectClass =
-  "h-10 rounded-xl border border-separator bg-background px-3 text-sm outline-none focus:border-accent";
+const selectClass = "select-base";
 
 interface ImageStudioProps {
   products: StudioProduct[];
@@ -202,19 +200,25 @@ export function ImageStudio({ products }: ImageStudioProps) {
   };
 
   return (
-    <div className="flex flex-col gap-6 py-8">
-      <div>
-        <h1 className="text-2xl font-semibold">Image Studio</h1>
-        <p className="text-muted">
+    <div className="ambient-glow flex flex-col gap-7 py-10 lg:py-12">
+      <div className="reveal">
+        <p className="eyebrow">Studio / Export</p>
+        <h1 className="page-title mt-2">Image Studio</h1>
+        <p className="page-subtitle mt-2">
           Pick products, set the customer price, preview and export.
         </p>
       </div>
 
-      <div className="grid gap-8 lg:grid-cols-[1fr_auto]">
-        <div className="flex flex-col gap-6">
-          <section className="flex flex-col gap-4 rounded-2xl border border-separator p-4 sm:p-6">
+      <div className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_22rem]">
+        <div className="flex flex-col gap-5">
+          <section className="panel panel-pad reveal reveal-delay-1 flex flex-col gap-4">
             <div className="flex flex-wrap items-center justify-between gap-3">
-              <h2 className="font-semibold">1. Select products</h2>
+              <div>
+                <p className="eyebrow">01 / Select</p>
+                <h2 className="mt-1 text-lg font-medium tracking-[-0.02em]">
+                  Choose products
+                </h2>
+              </div>
               {selectedIds.length > 0 ? (
                 <Button
                   size="sm"
@@ -229,8 +233,8 @@ export function ImageStudio({ products }: ImageStudioProps) {
               ) : null}
             </div>
 
-            <TextField name="studio-search">
-              <Label>Search</Label>
+            <TextField className="flex flex-col gap-2" name="studio-search">
+              <Label className="mono-label">Search</Label>
               <Input
                 placeholder="Product or brand"
                 type="search"
@@ -239,22 +243,22 @@ export function ImageStudio({ products }: ImageStudioProps) {
               />
             </TextField>
 
-            <ul className="grid max-h-72 grid-cols-1 gap-2 overflow-y-auto sm:grid-cols-2">
+            <ul className="grid max-h-72 grid-cols-1 gap-2 overflow-y-auto pr-1 sm:grid-cols-2">
               {visibleProducts.map((product) => {
                 const selectedIndex = selectedIds.indexOf(product.id);
 
                 return (
                   <li key={product.id}>
                     <button
-                      className={`flex w-full items-center gap-3 rounded-xl border p-2 text-left transition-colors ${
+                      className={`flex w-full items-center gap-3 rounded-lg border p-2 text-left transition-colors ${
                         selectedIndex >= 0
-                          ? "border-accent bg-accent/10"
-                          : "border-separator hover:border-accent/50"
+                          ? "border-accent bg-accent-soft"
+                          : "border-separator hover:border-accent-strong hover:bg-surface-secondary"
                       }`}
                       type="button"
                       onClick={() => toggleProduct(product)}
                     >
-                      <span className="relative h-10 w-10 shrink-0 overflow-hidden rounded-lg bg-surface">
+                      <span className="relative h-10 w-10 shrink-0 overflow-hidden rounded-md bg-surface-secondary">
                         {product.imageUrl ? (
                           <Image
                             fill
@@ -271,12 +275,12 @@ export function ImageStudio({ products }: ImageStudioProps) {
                         <span className="block truncate text-sm font-medium">
                           {product.name}
                         </span>
-                        <span className="block truncate text-xs text-muted">
+                        <span className="block truncate font-mono text-[10px] uppercase tracking-[0.08em] text-muted">
                           {product.brand ?? "Unbranded"}
                         </span>
                       </span>
                       {selectedIndex >= 0 ? (
-                        <span className="shrink-0 rounded-full bg-accent px-2 py-0.5 text-xs font-semibold text-background">
+                        <span className="shrink-0 rounded-full bg-accent px-2 py-0.5 font-mono text-xs font-semibold text-accent-foreground">
                           {selectedIndex + 1}
                         </span>
                       ) : null}
@@ -290,9 +294,14 @@ export function ImageStudio({ products }: ImageStudioProps) {
             </ul>
           </section>
 
-          <section className="flex flex-col gap-4 rounded-2xl border border-separator p-4 sm:p-6">
-            <h2 className="font-semibold">2. Customer price</h2>
-            <p className="text-sm text-muted">
+          <section className="panel panel-pad reveal reveal-delay-2 flex flex-col gap-4">
+            <div>
+              <p className="eyebrow">02 / Price</p>
+              <h2 className="mt-1 text-lg font-medium tracking-[-0.02em]">
+                Customer price
+              </h2>
+            </div>
+            <p className="text-sm leading-6 text-muted">
               Defaults to the recommended price. Overrides apply to this export
               only — stored prices are never changed.
             </p>
@@ -328,7 +337,7 @@ export function ImageStudio({ products }: ImageStudioProps) {
                           }))
                         }
                       />
-                      <span className="text-xs text-muted">
+                      <span className="font-mono text-[10px] uppercase tracking-[0.08em] text-muted">
                         rec. {formatMoney(product.recommendedPrice)}
                       </span>
                     </li>
@@ -338,12 +347,17 @@ export function ImageStudio({ products }: ImageStudioProps) {
             )}
           </section>
 
-          <section className="flex flex-col gap-4 rounded-2xl border border-separator p-4 sm:p-6">
-            <h2 className="font-semibold">3. Layout</h2>
+          <section className="panel panel-pad reveal reveal-delay-3 flex flex-col gap-4">
+            <div>
+              <p className="eyebrow">03 / Layout</p>
+              <h2 className="mt-1 text-lg font-medium tracking-[-0.02em]">
+                Composition
+              </h2>
+            </div>
 
-            <div className="flex flex-wrap gap-6">
-              <label className="flex flex-col gap-1 text-sm">
-                <span className="text-muted">Composition</span>
+            <div className="flex flex-wrap gap-4">
+              <label className="flex min-w-40 flex-1 flex-col gap-2">
+                <span className="mono-label">Composition</span>
                 <select
                   className={selectClass}
                   value={layout}
@@ -354,8 +368,8 @@ export function ImageStudio({ products }: ImageStudioProps) {
                 </select>
               </label>
 
-              <label className="flex flex-col gap-1 text-sm">
-                <span className="text-muted">Format</span>
+              <label className="flex min-w-40 flex-1 flex-col gap-2">
+                <span className="mono-label">Format</span>
                 <select
                   className={selectClass}
                   value={format}
@@ -367,8 +381,10 @@ export function ImageStudio({ products }: ImageStudioProps) {
               </label>
             </div>
 
-            <TextField name="studio-footer">
-              <Label>Footer text (store name / promo, optional)</Label>
+            <TextField className="flex flex-col gap-2" name="studio-footer">
+              <Label className="mono-label">
+                Footer text (store name / promo, optional)
+              </Label>
               <Input
                 placeholder="e.g. Order on 01XXXXXXXXX"
                 value={footer}
@@ -378,11 +394,16 @@ export function ImageStudio({ products }: ImageStudioProps) {
           </section>
         </div>
 
-        <section className="flex flex-col gap-4 rounded-2xl border border-separator p-4 sm:p-6">
-          <h2 className="font-semibold">Preview</h2>
+        <section className="panel panel-pad flex flex-col gap-4 self-start lg:sticky lg:top-24">
+          <div>
+            <p className="eyebrow">Output</p>
+            <h2 className="mt-1 text-lg font-medium tracking-[-0.02em]">
+              Preview
+            </h2>
+          </div>
 
           <div
-            className="overflow-hidden rounded-xl border border-separator bg-surface"
+            className="overflow-hidden rounded-lg border border-separator bg-surface"
             style={{ width: DISPLAY_W, height: canvasHeight * SCALE }}
           >
             <div
@@ -420,6 +441,7 @@ export function ImageStudio({ products }: ImageStudioProps) {
 
           <div className="flex flex-wrap gap-2">
             <Button
+              className="rounded-full"
               isDisabled={busy || selectedItems.length === 0}
               onPress={() => void exportImage("download")}
             >
@@ -435,12 +457,15 @@ export function ImageStudio({ products }: ImageStudioProps) {
           </div>
 
           {status ? (
-            <p className="text-sm text-muted" role="status">
+            <p
+              className="rounded-lg border border-separator bg-surface-secondary px-3 py-2 text-xs text-muted"
+              role="status"
+            >
               {status}
             </p>
           ) : null}
 
-          <p className="text-xs text-muted">
+          <p className="rounded-lg border border-accent/30 bg-accent-soft px-3 py-2 font-mono text-[10px] font-semibold uppercase leading-5 tracking-[0.08em] text-accent-soft-foreground">
             Exports never include buying cost, price limits, profit or margins.
           </p>
         </section>

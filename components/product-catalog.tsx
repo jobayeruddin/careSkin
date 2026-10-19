@@ -12,9 +12,6 @@ interface ProductCatalogProps {
   categories: Category[];
 }
 
-const selectClass =
-  "h-10 w-full rounded-xl border border-separator bg-background px-3 text-sm outline-none focus:border-accent";
-
 export function ProductCatalog({ items, categories }: ProductCatalogProps) {
   const [query, setQuery] = React.useState("");
   const [categoryId, setCategoryId] = React.useState("all");
@@ -40,9 +37,9 @@ export function ProductCatalog({ items, categories }: ProductCatalogProps) {
 
   return (
     <div className="flex flex-col gap-6">
-      <div className="flex flex-col gap-3 sm:flex-row sm:items-end">
-        <TextField className="flex-1" name="q">
-          <Label>Search</Label>
+      <div className="panel reveal reveal-delay-1 grid gap-4 p-4 sm:grid-cols-[minmax(0,1fr)_12rem_10rem] sm:items-end sm:p-5">
+        <TextField className="flex flex-col gap-2" name="q">
+          <Label className="mono-label">Search</Label>
           <Input
             placeholder="Name, SKU or brand"
             type="search"
@@ -51,10 +48,10 @@ export function ProductCatalog({ items, categories }: ProductCatalogProps) {
           />
         </TextField>
 
-        <label className="flex flex-col gap-1 text-sm">
-          <span className="text-muted">Category</span>
+        <label className="flex flex-col gap-2">
+          <span className="mono-label">Category</span>
           <select
-            className={selectClass}
+            className="select-base"
             value={categoryId}
             onChange={(event) => setCategoryId(event.target.value)}
           >
@@ -67,10 +64,10 @@ export function ProductCatalog({ items, categories }: ProductCatalogProps) {
           </select>
         </label>
 
-        <label className="flex flex-col gap-1 text-sm">
-          <span className="text-muted">Status</span>
+        <label className="flex flex-col gap-2">
+          <span className="mono-label">Status</span>
           <select
-            className={selectClass}
+            className="select-base"
             value={status}
             onChange={(event) => setStatus(event.target.value)}
           >
@@ -82,8 +79,11 @@ export function ProductCatalog({ items, categories }: ProductCatalogProps) {
       </div>
 
       {filtered.length === 0 ? (
-        <div className="rounded-2xl border border-dashed border-separator p-10 text-center text-muted">
-          No products match your filters.
+        <div className="rounded-2xl border border-dashed border-separator p-12 text-center">
+          <p className="mono-label">No matches</p>
+          <p className="mt-2 text-sm text-muted">
+            No products match your filters.
+          </p>
         </div>
       ) : (
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">

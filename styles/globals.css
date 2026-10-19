@@ -4,6 +4,345 @@
 @custom-variant dark (&:is(.dark *));
 
 @theme {
-	--font-sans: "font", sans-serif;
-	--font-mono: "monospace", monospace;
+	--font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+	--font-mono: var(--font-jetbrains), ui-monospace, SFMono-Regular, monospace;
+}
+
+@theme inline {
+	--color-accent-strong: var(--accent-strong);
+}
+
+/* --------------------------------------------------------------------------
+   Aethel palette — light
+   -------------------------------------------------------------------------- */
+
+:root,
+.light,
+[data-theme="light"] {
+	color-scheme: light;
+
+	--background: #f5f5f1;
+	--foreground: #191c21;
+	--surface: #ffffff;
+	--surface-foreground: #191c21;
+	--surface-secondary: #f0f1eb;
+	--surface-secondary-foreground: #191c21;
+	--surface-tertiary: #e8eae1;
+	--surface-tertiary-foreground: #191c21;
+	--surface-hover: #f0f1eb;
+	--overlay: #ffffff;
+	--overlay-foreground: #191c21;
+	--muted: #5f6368;
+	--default: #eceee5;
+	--default-foreground: #191c21;
+	--field-background: #ffffff;
+	--field-foreground: #191c21;
+	--field-placeholder: #8a8d86;
+	--field-border: #e2e4da;
+	--field-border-hover: #c9ccbe;
+	--field-border-focus: #4d7c0f;
+	--border: #e2e4da;
+	--separator: #e7e8e0;
+	--accent: #a3e635;
+	--accent-foreground: #191c21;
+	--accent-hover: #8fd12b;
+	--accent-strong: #3f6212;
+	--accent-soft: color-mix(in srgb, #a3e635 22%, transparent);
+	--accent-soft-foreground: #3f6212;
+	--accent-soft-hover: color-mix(in srgb, #a3e635 30%, transparent);
+	--focus: #4d7c0f;
+	--link: #3f6212;
+	--success: #4d7c0f;
+	--success-foreground: #ffffff;
+	--success-soft: color-mix(in srgb, #4d7c0f 14%, transparent);
+	--success-soft-foreground: #365314;
+	--warning: #b45309;
+	--warning-foreground: #ffffff;
+	--warning-soft: color-mix(in srgb, #b45309 14%, transparent);
+	--warning-soft-foreground: #7c2d12;
+	--danger: #b91c1c;
+	--danger-foreground: #ffffff;
+	--danger-soft: color-mix(in srgb, #b91c1c 12%, transparent);
+	--danger-soft-foreground: #991b1b;
+	--backdrop: rgb(25 28 33 / 45%);
+	--surface-shadow:
+		0 1px 2px rgb(25 28 33 / 5%), 0 14px 36px rgb(25 28 33 / 7%);
+	--overlay-shadow:
+		0 0 0 1px rgb(25 28 33 / 5%), 0 24px 64px rgb(25 28 33 / 14%);
+	--field-shadow: none;
+}
+
+/* --------------------------------------------------------------------------
+   Aethel palette — dark
+   -------------------------------------------------------------------------- */
+
+.dark,
+[data-theme="dark"] {
+	color-scheme: dark;
+
+	--background: #191c21;
+	--foreground: #ffffff;
+	--surface: #18181b;
+	--surface-foreground: #ffffff;
+	--surface-secondary: #1f2227;
+	--surface-secondary-foreground: #ffffff;
+	--surface-tertiary: #25282e;
+	--surface-tertiary-foreground: #ffffff;
+	--surface-hover: #20242a;
+	--overlay: #18181b;
+	--overlay-foreground: #ffffff;
+	--muted: #a1a1aa;
+	--default: #25282e;
+	--default-foreground: #ffffff;
+	--field-background: #18181b;
+	--field-foreground: #ffffff;
+	--field-placeholder: #71717a;
+	--field-border: #2a2a2e;
+	--field-border-hover: #3a3a40;
+	--field-border-focus: #a3e635;
+	--border: #2a2a2e;
+	--separator: #2a2a2e;
+	--accent: #a3e635;
+	--accent-foreground: #191c21;
+	--accent-hover: #8fd12b;
+	--accent-strong: #a3e635;
+	--accent-soft: color-mix(in srgb, #a3e635 13%, transparent);
+	--accent-soft-foreground: #d9f99d;
+	--accent-soft-hover: color-mix(in srgb, #a3e635 19%, transparent);
+	--focus: #a3e635;
+	--link: #d9f99d;
+	--success: #84cc16;
+	--success-foreground: #191c21;
+	--success-soft: color-mix(in srgb, #84cc16 14%, transparent);
+	--success-soft-foreground: #d9f99d;
+	--warning: #fbbf24;
+	--warning-foreground: #191c21;
+	--warning-soft: color-mix(in srgb, #fbbf24 14%, transparent);
+	--warning-soft-foreground: #fde68a;
+	--danger: #ef4444;
+	--danger-foreground: #ffffff;
+	--danger-soft: color-mix(in srgb, #ef4444 14%, transparent);
+	--danger-soft-foreground: #fecaca;
+	--backdrop: rgb(0 0 0 / 68%);
+	--surface-shadow:
+		0 1px 2px rgb(0 0 0 / 35%), 0 18px 44px rgb(0 0 0 / 28%);
+	--overlay-shadow:
+		0 0 0 1px rgb(255 255 255 / 5%), 0 28px 80px rgb(0 0 0 / 60%);
+	--field-shadow: none;
+}
+
+/* --------------------------------------------------------------------------
+   Shape + base
+   -------------------------------------------------------------------------- */
+
+:root {
+	--radius: 0.5rem;
+	--field-radius: 0.5rem;
+	--radius-2xl: 1rem;
+	--radius-3xl: 1rem;
+	--radius-4xl: 1.5rem;
+	--border-width-field: 1px;
+}
+
+*,
+*::before,
+*::after {
+	border-color: var(--border);
+}
+
+html {
+	background: var(--background);
+}
+
+body {
+	background: var(--background);
+	color: var(--foreground);
+}
+
+::selection {
+	background: var(--accent);
+	color: var(--accent-foreground);
+}
+
+/* --------------------------------------------------------------------------
+   HeroUI primitives
+   -------------------------------------------------------------------------- */
+
+.button {
+	border-radius: 0.5rem;
+	font-weight: 600;
+	letter-spacing: -0.01em;
+}
+
+.button--primary {
+	border-radius: 9999px;
+	box-shadow: 0 0 0 1px color-mix(in srgb, var(--accent) 45%, transparent);
+}
+
+.button--secondary,
+.button--tertiary,
+.button--outline {
+	border: 1px solid var(--separator);
+}
+
+.card {
+	border: 1px solid var(--separator);
+	box-shadow: var(--surface-shadow);
+}
+
+.avatar {
+	border-radius: 9999px;
+}
+
+.avatar__fallback {
+	border-radius: 9999px;
+}
+
+.chip {
+	font-family: var(--font-mono);
+	font-size: 0.6875rem;
+	letter-spacing: 0.06em;
+	text-transform: uppercase;
+}
+
+/* Make native selects match the Aethel field language. */
+select option {
+	background: var(--surface);
+	color: var(--foreground);
+}
+
+/* --------------------------------------------------------------------------
+   Shared app utilities
+   -------------------------------------------------------------------------- */
+
+@layer components {
+	.eyebrow {
+		@apply font-mono text-[11px] font-semibold uppercase tracking-[0.18em] text-muted;
+	}
+
+	.mono-label {
+		@apply font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-muted;
+	}
+
+	.page-title {
+		@apply text-3xl font-medium tracking-[-0.035em] sm:text-4xl;
+	}
+
+	.page-subtitle {
+		@apply text-sm leading-6 text-muted;
+	}
+
+	.panel {
+		@apply rounded-2xl border border-separator bg-surface shadow-surface;
+	}
+
+	.panel-pad {
+		@apply p-5 sm:p-6;
+	}
+
+	.field-base {
+		@apply h-10 w-full rounded-lg border border-separator bg-background px-3 text-sm text-foreground outline-none transition-colors placeholder:text-muted focus:border-accent-strong;
+	}
+
+	.select-base {
+		@apply h-10 w-full rounded-lg border border-separator bg-background px-3 text-sm text-foreground outline-none transition-colors focus:border-accent-strong;
+	}
+
+	.number-input {
+		@apply h-10 w-full rounded-lg border border-separator bg-background px-3 text-sm text-foreground outline-none transition-colors placeholder:text-muted focus:border-accent-strong [appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none;
+	}
+
+	.btn-primary {
+		@apply inline-flex h-10 items-center justify-center gap-2 rounded-full bg-accent px-4 text-sm font-semibold text-accent-foreground transition-colors hover:bg-accent-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-2 focus-visible:ring-offset-background;
+	}
+
+	.btn-secondary {
+		@apply inline-flex h-10 items-center justify-center gap-2 rounded-lg border border-separator bg-surface px-4 text-sm font-medium text-foreground transition-colors hover:border-accent-strong hover:bg-surface-secondary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-2 focus-visible:ring-offset-background;
+	}
+
+	.hover-lift {
+		transition:
+			transform 250ms var(--ease-out-quart),
+			border-color 200ms var(--ease-smooth),
+			box-shadow 250ms var(--ease-out-quart);
+	}
+
+	.hover-lift:hover {
+		transform: translateY(-3px);
+		border-color: color-mix(in srgb, var(--accent) 42%, var(--separator));
+		box-shadow:
+			var(--surface-shadow), 0 0 0 1px
+			color-mix(in srgb, var(--accent) 18%, transparent);
+	}
+
+	.reveal {
+		animation: reveal-up 650ms var(--ease-out-expo) both;
+	}
+
+	.reveal-delay-1 {
+		animation-delay: 70ms;
+	}
+
+	.reveal-delay-2 {
+		animation-delay: 140ms;
+	}
+
+	.reveal-delay-3 {
+		animation-delay: 210ms;
+	}
+
+	.ambient-glow {
+		position: relative;
+		isolation: isolate;
+	}
+
+	.ambient-glow::before {
+		position: absolute;
+		z-index: -1;
+		inset: 0;
+		background:
+			radial-gradient(
+				56rem 32rem at 12% 0%,
+				color-mix(in srgb, var(--accent) 8%, transparent),
+				transparent 70%
+			),
+			radial-gradient(
+				44rem 30rem at 92% 18%,
+				color-mix(in srgb, var(--accent) 5%, transparent),
+				transparent 72%
+			);
+		content: "";
+		pointer-events: none;
+	}
+
+	.file-input {
+		@apply block w-full text-sm text-muted file:mr-3 file:rounded-lg file:border-0 file:bg-surface-secondary file:px-4 file:py-2 file:text-sm file:font-medium file:text-foreground hover:file:bg-surface-tertiary;
+	}
+}
+
+/* --------------------------------------------------------------------------
+   Motion
+   -------------------------------------------------------------------------- */
+
+@keyframes reveal-up {
+	from {
+		opacity: 0;
+		transform: translateY(14px);
+	}
+
+	to {
+		opacity: 1;
+		transform: translateY(0);
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	*,
+	*::before,
+	*::after {
+		scroll-behavior: auto !important;
+		animation-duration: 0.01ms !important;
+		animation-iteration-count: 1 !important;
+		transition-duration: 0.01ms !important;
+	}
 }
