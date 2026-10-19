@@ -11,7 +11,7 @@ export interface StudioProduct {
   id: string;
   name: string;
   brand: string | null;
-  recommendedPrice: number;
+  recommendedPrice: number | null;
   imageUrl: string | null;
 }
 
@@ -25,7 +25,7 @@ interface ExportItem {
   name: string;
   brand: string | null;
   imageUrl: string;
-  price: number;
+  price: number | null;
 }
 
 type Layout = "single" | "collage";
@@ -134,7 +134,13 @@ export function ImageStudio({ products }: ImageStudioProps) {
     setPrices((current) =>
       current[product.id] != null
         ? current
-        : { ...current, [product.id]: String(product.recommendedPrice) },
+        : {
+            ...current,
+            [product.id]:
+              product.recommendedPrice == null
+                ? ""
+                : String(product.recommendedPrice),
+          },
     );
     setSelectedIds((current) => [...current, product.id]);
 
@@ -525,9 +531,11 @@ function SinglePreview({ item, footer }: { item: ExportItem; footer: string }) {
           </p>
         ) : null}
         <p className="text-5xl font-semibold leading-tight">{item.name}</p>
-        <p className="mt-8 text-7xl font-bold tabular-nums">
-          {formatMoney(item.price)}
-        </p>
+        {item.price != null ? (
+          <p className="mt-8 text-7xl font-bold tabular-nums">
+            {formatMoney(item.price)}
+          </p>
+        ) : null}
         {footer ? (
           <p className="mt-8 text-2xl text-neutral-500">{footer}</p>
         ) : null}
@@ -576,9 +584,11 @@ function CollagePreview({
                 <p className="text-4xl font-semibold leading-tight">
                   {item.name}
                 </p>
-                <p className="mt-4 text-5xl font-bold tabular-nums">
-                  {formatMoney(item.price)}
-                </p>
+                {item.price != null ? (
+                  <p className="mt-4 text-5xl font-bold tabular-nums">
+                    {formatMoney(item.price)}
+                  </p>
+                ) : null}
               </div>
             </div>
           ))}
@@ -607,9 +617,11 @@ function CollagePreview({
                   {item.brand ? `${item.brand} · ` : ""}
                   {item.name}
                 </p>
-                <p className="mt-2 text-5xl font-bold tabular-nums">
-                  {formatMoney(item.price)}
-                </p>
+                {item.price != null ? (
+                  <p className="mt-2 text-5xl font-bold tabular-nums">
+                    {formatMoney(item.price)}
+                  </p>
+                ) : null}
               </div>
             </div>
           ))}

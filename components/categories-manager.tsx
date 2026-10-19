@@ -18,6 +18,7 @@ import {
   CardTitle,
   Input,
   Label,
+  Spinner,
   TextField,
 } from "@heroui/react";
 
@@ -48,6 +49,7 @@ export function CategoriesManager({ categories }: CategoriesManagerProps) {
   const [editingId, setEditingId] = useState<string | null>(null);
   const [draft, setDraft] = useState("");
   const [rowMessage, setRowMessage] = useState<string | null>(null);
+  const [pendingId, setPendingId] = useState<string | null>(null);
   const [isPending, startTransition] = useTransition();
 
   useEffect(() => {
@@ -82,8 +84,11 @@ export function CategoriesManager({ categories }: CategoriesManagerProps) {
     formData.set("category_id", categoryId);
     formData.set("name", name);
 
+    setPendingId(categoryId);
     startTransition(async () => {
       const result = await renameCategory(initialState, formData);
+
+      setPendingId(null);
 
       if (result.message) {
         setRowMessage(result.message);
@@ -111,8 +116,10 @@ export function CategoriesManager({ categories }: CategoriesManagerProps) {
 
     formData.set("category_id", category.id);
 
+    setPendingId(category.id);
     startTransition(async () => {
       await deleteCategory(formData);
+      setPendingId(null);
       router.refresh();
     });
   };
@@ -140,7 +147,7 @@ export function CategoriesManager({ categories }: CategoriesManagerProps) {
                 <Input placeholder="e.g. Eye care" />
               </TextField>
               <Button isDisabled={createPending} type="submit">
-                {createPending ? "Adding…" : "Add category"}
+                {createPending ? <Spinner size="sm" /> : "Add category"}
               </Button>
             </div>
 
@@ -204,7 +211,11 @@ export function CategoriesManager({ categories }: CategoriesManagerProps) {
                           size="sm"
                           onPress={() => saveEdit(category.id)}
                         >
-                          Save
+                          {pendingId === category.id ? (
+                            <Spinner size="sm" />
+                          ) : (
+                            "Save"
+                          )}
                         </Button>
                         <Button
                           isDisabled={isPending}
@@ -241,7 +252,11 @@ export function CategoriesManager({ categories }: CategoriesManagerProps) {
                         variant="danger-soft"
                         onPress={() => removeCategory(category)}
                       >
-                        Delete
+                        {pendingId === category.id ? (
+                          <Spinner size="sm" />
+                        ) : (
+                          "Delete"
+                        )}
                       </Button>
                     </div>
                   )}

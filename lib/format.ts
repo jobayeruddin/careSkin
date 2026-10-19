@@ -11,18 +11,27 @@ export function formatMoney(value: number | null | undefined): string {
   return `${CURRENCY} ${moneyFormatter.format(value)}`;
 }
 
-export function profitOf(cost: number, sellingPrice: number): number {
+export function profitOf(
+  cost: number | null | undefined,
+  sellingPrice: number | null | undefined,
+): number | null {
+  if (cost == null || sellingPrice == null) return null;
+
   return sellingPrice - cost;
 }
 
-export function marginOf(cost: number, sellingPrice: number): number {
+export function marginOf(
+  cost: number | null | undefined,
+  sellingPrice: number | null | undefined,
+): number | null {
+  if (cost == null || sellingPrice == null) return null;
   if (cost <= 0) return 0;
 
   return ((sellingPrice - cost) / cost) * 100;
 }
 
-export function formatPercent(value: number): string {
-  if (!Number.isFinite(value)) return "—";
+export function formatPercent(value: number | null | undefined): string {
+  if (value == null || !Number.isFinite(value)) return "—";
 
   return `${value.toFixed(1)}%`;
 }

@@ -110,9 +110,8 @@ export function ProductForm({ categories, product }: ProductFormProps) {
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {adminMode || !product ? (
             <label className="flex flex-col gap-2">
-              <span className="mono-label">Buying cost *</span>
+              <span className="mono-label">Buying cost</span>
               <input
-                required
                 className="number-input"
                 defaultValue={product?.cost_price ?? ""}
                 min={0}
@@ -122,13 +121,16 @@ export function ProductForm({ categories, product }: ProductFormProps) {
               />
             </label>
           ) : (
-            <input name="cost_price" type="hidden" value={product.cost_price} />
+            <input
+              name="cost_price"
+              type="hidden"
+              value={product.cost_price ?? ""}
+            />
           )}
 
           <label className="flex flex-col gap-2">
-            <span className="mono-label">Minimum selling price *</span>
+            <span className="mono-label">Minimum selling price</span>
             <input
-              required
               className="number-input"
               defaultValue={product?.min_price ?? ""}
               min={0}
@@ -139,9 +141,8 @@ export function ProductForm({ categories, product }: ProductFormProps) {
           </label>
 
           <label className="flex flex-col gap-2">
-            <span className="mono-label">Maximum selling price *</span>
+            <span className="mono-label">Maximum selling price</span>
             <input
-              required
               className="number-input"
               defaultValue={product?.max_price ?? ""}
               min={0}
@@ -152,9 +153,8 @@ export function ProductForm({ categories, product }: ProductFormProps) {
           </label>
 
           <label className="flex flex-col gap-2">
-            <span className="mono-label">Recommended price *</span>
+            <span className="mono-label">Recommended price</span>
             <input
-              required
               className="number-input"
               defaultValue={product?.recommended_price ?? ""}
               min={0}
@@ -242,7 +242,7 @@ export function ProductForm({ categories, product }: ProductFormProps) {
           )}
         </Button>
         <span className="font-mono text-[10px] uppercase tracking-[0.12em] text-muted">
-          * required
+          Name &amp; SKU required · pricing optional
         </span>
       </div>
     </form>

@@ -4,6 +4,7 @@ import type { Role } from "@/types/supabase";
 
 import { useRouter, usePathname } from "next/navigation";
 import NextLink from "next/link";
+import { useTransition } from "react";
 import clsx from "clsx";
 import {
   Avatar,
@@ -12,6 +13,7 @@ import {
   Drawer,
   Dropdown,
   Label,
+  Spinner,
   Switch,
   useOverlayState,
 } from "@heroui/react";
@@ -41,6 +43,7 @@ export const Navbar = ({ user }: { user: NavbarUser | null }) => {
   const router = useRouter();
   const drawerState = useOverlayState();
   const { adminMode, setAdminMode } = useAdminMode();
+  const [signingOut, startSignOut] = useTransition();
 
   if (!user || pathname === "/login") {
     return null;
@@ -54,6 +57,12 @@ export const Navbar = ({ user }: { user: NavbarUser | null }) => {
   const navigate = (href: string) => {
     drawerState.setOpen(false);
     router.push(href);
+  };
+
+  const handleSignOut = () => {
+    startSignOut(() => {
+      void signOut();
+    });
   };
 
   return (
@@ -159,9 +168,9 @@ export const Navbar = ({ user }: { user: NavbarUser | null }) => {
                 <Dropdown.Item
                   id="logout"
                   textValue="Log out"
-                  onPress={() => void signOut()}
+                  onPress={handleSignOut}
                 >
-                  <Label>Log out</Label>
+                  <Label>{signingOut ? "Signing out…" : "Log out"}</Label>
                 </Dropdown.Item>
               </Dropdown.Menu>
             </Dropdown.Popover>
@@ -229,10 +238,11 @@ export const Navbar = ({ user }: { user: NavbarUser | null }) => {
                   <Drawer.Footer>
                     <Button
                       className="w-full"
+                      isDisabled={signingOut}
                       variant="secondary"
-                      onPress={() => void signOut()}
+                      onPress={handleSignOut}
                     >
-                      Log out
+                      {signingOut ? <Spinner size="sm" /> : "Log out"}
                     </Button>
                   </Drawer.Footer>
                 </Drawer.Dialog>

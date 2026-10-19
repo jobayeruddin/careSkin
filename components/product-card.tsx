@@ -27,6 +27,11 @@ function FinancialRow({ label, value }: { label: string; value: string }) {
 export function ProductCard({ item }: { item: CatalogItem }) {
   const { adminMode } = useAdminMode();
   const { product, imageUrl, categoryName } = item;
+  const money = (value: number | null | undefined) =>
+    value == null ? "Not set" : formatMoney(value);
+  const hasRange = product.min_price != null && product.max_price != null;
+  const profit = profitOf(product.cost_price, product.recommended_price);
+  const margin = marginOf(product.cost_price, product.recommended_price);
 
   return (
     <Card className="hover-lift group w-full overflow-hidden p-0">
@@ -86,35 +91,27 @@ export function ProductCard({ item }: { item: CatalogItem }) {
         <div className="flex flex-col gap-1.5 border-t border-separator pt-3 text-sm">
           <FinancialRow
             label="Sell range"
-            value={`${formatMoney(product.min_price)} – ${formatMoney(product.max_price)}`}
+            value={
+              hasRange
+                ? `${formatMoney(product.min_price)} – ${formatMoney(product.max_price)}`
+                : "Not set"
+            }
           />
           <FinancialRow
             label="Recommended"
-            value={formatMoney(product.recommended_price)}
+            value={money(product.recommended_price)}
           />
-          {product.promo_price != null ? (
-            <FinancialRow
-              label="Promo"
-              value={formatMoney(product.promo_price)}
-            />
-          ) : null}
+          <FinancialRow label="Promo" value={money(product.promo_price)} />
           {adminMode ? (
             <>
-              <FinancialRow
-                label="Cost"
-                value={formatMoney(product.cost_price)}
-              />
+              <FinancialRow label="Cost" value={money(product.cost_price)} />
               <FinancialRow
                 label="Est. profit"
-                value={formatMoney(
-                  profitOf(product.cost_price, product.recommended_price),
-                )}
+                value={profit == null ? "Not set" : formatMoney(profit)}
               />
               <FinancialRow
                 label="Margin"
-                value={formatPercent(
-                  marginOf(product.cost_price, product.recommended_price),
-                )}
+                value={margin == null ? "Not set" : formatPercent(margin)}
               />
             </>
           ) : null}

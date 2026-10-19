@@ -14,6 +14,7 @@ import {
   ChipLabel,
   Input,
   Label,
+  Spinner,
   TextField,
 } from "@heroui/react";
 
@@ -151,7 +152,7 @@ export function UsersManager({ currentUserId, profiles }: UsersManagerProps) {
               isDisabled={invitePending}
               type="submit"
             >
-              {invitePending ? "Sending…" : "Send invite"}
+              {invitePending ? <Spinner size="sm" /> : "Send invite"}
             </Button>
           </form>
         </CardContent>
@@ -217,9 +218,13 @@ export function UsersManager({ currentUserId, profiles }: UsersManagerProps) {
                           )
                         }
                       >
-                        {profile.role === "supervisor"
-                          ? "Demote"
-                          : "Make supervisor"}
+                        {busyUserId === profile.id ? (
+                          <Spinner size="sm" />
+                        ) : profile.role === "supervisor" ? (
+                          "Demote"
+                        ) : (
+                          "Make supervisor"
+                        )}
                       </Button>
                       <Button
                         isDisabled={busyUserId === profile.id}
@@ -227,7 +232,11 @@ export function UsersManager({ currentUserId, profiles }: UsersManagerProps) {
                         variant="danger-soft"
                         onPress={() => removeUser(profile.id)}
                       >
-                        Remove
+                        {busyUserId === profile.id ? (
+                          <Spinner size="sm" />
+                        ) : (
+                          "Remove"
+                        )}
                       </Button>
                     </>
                   )}

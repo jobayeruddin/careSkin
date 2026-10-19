@@ -16,6 +16,7 @@ import {
 } from "@heroui/react";
 
 import { useAdminMode } from "@/components/admin-mode";
+import { SubmitButton } from "@/components/submit-button";
 import {
   addProductImages,
   deleteProduct,
@@ -56,27 +57,15 @@ export function ProductDetail({
 }: ProductDetailProps) {
   const { adminMode } = useAdminMode();
   const router = useRouter();
+  const money = (value: number | null | undefined) =>
+    value == null ? "Not set" : formatMoney(value);
+  const profit = profitOf(product.cost_price, product.recommended_price);
+  const margin = marginOf(product.cost_price, product.recommended_price);
 
   const [uploadState, uploadAction, uploadPending] = useActionState(
     addProductImages.bind(null, product.id),
     { message: null, success: null } satisfies ProductFormState,
   );
-
-  const toggleStatus = () => {
-    const formData = new FormData();
-
-    formData.set("product_id", product.id);
-    formData.set("status", product.status === "active" ? "archived" : "active");
-    void setProductStatus(formData);
-  };
-
-  const removeProduct = () => {
-    if (!window.confirm("Delete this product and all of its images?")) return;
-    const formData = new FormData();
-
-    formData.set("product_id", product.id);
-    void deleteProduct(formData);
-  };
 
   return (
     <div className="ambient-glow flex flex-col gap-7 py-10 lg:py-12">
@@ -115,12 +104,30 @@ export function ProductDetail({
           >
             Edit
           </Button>
-          <Button variant="secondary" onPress={toggleStatus}>
-            {product.status === "active" ? "Archive" : "Restore"}
-          </Button>
-          <Button variant="danger-soft" onPress={removeProduct}>
-            Delete
-          </Button>
+          <form action={setProductStatus}>
+            <input name="product_id" type="hidden" value={product.id} />
+            <input
+              name="status"
+              type="hidden"
+              value={product.status === "active" ? "archived" : "active"}
+            />
+            <SubmitButton variant="secondary">
+              {product.status === "active" ? "Archive" : "Restore"}
+            </SubmitButton>
+          </form>
+          <form
+            action={deleteProduct}
+            onSubmit={(event) => {
+              if (
+                !window.confirm("Delete this product and all of its images?")
+              ) {
+                event.preventDefault();
+              }
+            }}
+          >
+            <input name="product_id" type="hidden" value={product.id} />
+            <SubmitButton variant="danger-soft">Delete</SubmitButton>
+          </form>
         </div>
       </div>
 
@@ -175,9 +182,9 @@ export function ProductDetail({
                             type="hidden"
                             value={image.id}
                           />
-                          <Button size="sm" type="submit" variant="tertiary">
+                          <SubmitButton size="sm" variant="tertiary">
                             Make primary
-                          </Button>
+                          </SubmitButton>
                         </form>
                       )}
 
@@ -189,15 +196,14 @@ export function ProductDetail({
                         />
                         <input name="image_id" type="hidden" value={image.id} />
                         <input name="direction" type="hidden" value="up" />
-                        <Button
+                        <SubmitButton
                           aria-label="Move image up"
                           isDisabled={index === 0}
                           size="sm"
-                          type="submit"
                           variant="ghost"
                         >
                           ↑
-                        </Button>
+                        </SubmitButton>
                       </form>
 
                       <form action={moveProductImage}>
@@ -208,15 +214,14 @@ export function ProductDetail({
                         />
                         <input name="image_id" type="hidden" value={image.id} />
                         <input name="direction" type="hidden" value="down" />
-                        <Button
+                        <SubmitButton
                           aria-label="Move image down"
                           isDisabled={index === images.length - 1}
                           size="sm"
-                          type="submit"
                           variant="ghost"
                         >
                           ↓
-                        </Button>
+                        </SubmitButton>
                       </form>
 
                       <form
@@ -233,14 +238,13 @@ export function ProductDetail({
                           value={product.id}
                         />
                         <input name="image_id" type="hidden" value={image.id} />
-                        <Button
+                        <SubmitButton
                           aria-label="Delete image"
                           size="sm"
-                          type="submit"
                           variant="danger-soft"
                         >
                           ✕
-                        </Button>
+                        </SubmitButton>
                       </form>
                     </div>
                   </li>
@@ -294,41 +298,33 @@ export function ProductDetail({
               <div className="flex flex-col divide-y divide-separator text-sm">
                 <FinancialRow
                   label="Minimum selling price"
-                  value={formatMoney(product.min_price)}
+                  value={money(product.min_price)}
                 />
                 <FinancialRow
                   label="Maximum selling price"
-                  value={formatMoney(product.max_price)}
+                  value={money(product.max_price)}
                 />
                 <FinancialRow
                   label="Recommended price"
-                  value={formatMoney(product.recommended_price)}
+                  value={money(product.recommended_price)}
                 />
                 <FinancialRow
                   label="Promotional price"
-                  value={
-                    product.promo_price != null
-                      ? formatMoney(product.promo_price)
-                      : "Not set"
-                  }
+                  value={money(product.promo_price)}
                 />
                 {adminMode ? (
                   <>
                     <FinancialRow
                       label="Buying cost"
-                      value={formatMoney(product.cost_price)}
+                      value={money(product.cost_price)}
                     />
                     <FinancialRow
                       label="Est. profit (recommended)"
-                      value={formatMoney(
-                        profitOf(product.cost_price, product.recommended_price),
-                      )}
+                      value={profit == null ? "Not set" : formatMoney(profit)}
                     />
                     <FinancialRow
                       label="Gross margin (recommended)"
-                      value={formatPercent(
-                        marginOf(product.cost_price, product.recommended_price),
-                      )}
+                      value={margin == null ? "Not set" : formatPercent(margin)}
                     />
                   </>
                 ) : null}

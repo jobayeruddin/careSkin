@@ -22,10 +22,10 @@ interface ProductValues {
   brand: string | null;
   category_id: string | null;
   description: string | null;
-  cost_price: number;
-  min_price: number;
-  max_price: number;
-  recommended_price: number;
+  cost_price: number | null;
+  min_price: number | null;
+  max_price: number | null;
+  recommended_price: number | null;
   promo_price: number | null;
   status: ProductStatus;
 }
@@ -58,16 +58,19 @@ function parseProductForm(
   const recommended = readNumber(formData, "recommended_price");
   const promoRaw = String(formData.get("promo_price") ?? "").trim();
 
-  if (cost === null) return { ok: false, message: "Buying cost is required." };
-  if (min === null)
-    return { ok: false, message: "Minimum selling price is required." };
-  if (max === null)
-    return { ok: false, message: "Maximum selling price is required." };
-  if (recommended === null)
-    return { ok: false, message: "Recommended selling price is required." };
-
-  if ([cost, min, max, recommended].some((v) => Number.isNaN(v))) {
+  if (
+    [cost, min, max, recommended].some(
+      (value) => value !== null && Number.isNaN(value),
+    )
+  ) {
     return { ok: false, message: "Prices must be valid numbers." };
+  }
+
+  if (min !== null && max !== null && max < min) {
+    return {
+      ok: false,
+      message: "Maximum selling price cannot be lower than minimum.",
+    };
   }
 
   let promo: number | null = null;
@@ -80,13 +83,6 @@ function parseProductForm(
         message: "Promotional price must be a valid number.",
       };
     }
-  }
-
-  if (max < min) {
-    return {
-      ok: false,
-      message: "Maximum selling price cannot be lower than minimum.",
-    };
   }
 
   const categoryRaw = String(formData.get("category_id") ?? "").trim();

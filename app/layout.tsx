@@ -8,6 +8,7 @@ import { siteConfig } from "@/config/site";
 import { fontMono, fontSans } from "@/config/fonts";
 import { Navbar } from "@/components/navbar";
 import { AdminModeProvider } from "@/components/admin-mode";
+import { RouteProgress } from "@/components/route-progress";
 import { getCurrentProfile } from "@/lib/session";
 
 export const metadata: Metadata = {
@@ -53,6 +54,7 @@ export default async function RootLayout({
           }}
         >
           <AdminModeProvider>
+            <RouteProgress />
             <div className="relative flex min-h-screen flex-col">
               <Navbar
                 user={
