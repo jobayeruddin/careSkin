@@ -121,6 +121,21 @@ export const Navbar = ({ user }: { user: NavbarUser | null }) => {
               </svg>
             </Dropdown.Trigger>
             <Dropdown.Popover>
+              <div className="border-b border-separator px-3 py-3">
+                <Switch isSelected={adminMode} onChange={setAdminMode}>
+                  <Switch.Content>
+                    <Switch.Control>
+                      <Switch.Thumb />
+                    </Switch.Control>
+                    <span className="flex flex-col">
+                      <span className="text-xs font-medium">Admin Mode</span>
+                      <span className="text-[10px] text-muted">
+                        Costs, profit and margins
+                      </span>
+                    </span>
+                  </Switch.Content>
+                </Switch>
+              </div>
               <Dropdown.Menu aria-label="Account">
                 <Dropdown.Item isDisabled id="email" textValue={user.email}>
                   <Label>{user.email}</Label>
@@ -134,6 +149,13 @@ export const Navbar = ({ user }: { user: NavbarUser | null }) => {
                     <Label>Users</Label>
                   </Dropdown.Item>
                 ) : null}
+                <Dropdown.Item
+                  id="categories"
+                  textValue="Categories"
+                  onPress={() => router.push("/settings/categories")}
+                >
+                  <Label>Categories</Label>
+                </Dropdown.Item>
                 <Dropdown.Item
                   id="logout"
                   textValue="Log out"

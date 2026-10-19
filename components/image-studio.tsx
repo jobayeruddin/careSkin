@@ -59,6 +59,7 @@ export function ImageStudio({ products }: ImageStudioProps) {
   const [busy, setBusy] = React.useState(false);
 
   const previewRef = React.useRef<HTMLDivElement>(null);
+  const manualLayout = React.useRef(false);
 
   const byId = React.useMemo(
     () => new Map(products.map((product) => [product.id, product])),
@@ -116,10 +117,16 @@ export function ImageStudio({ products }: ImageStudioProps) {
   const singleItem = selectedItems[0] ?? null;
 
   const toggleProduct = (product: StudioProduct) => {
+    if (!product.imageUrl) return;
+
     setStatus(null);
 
     if (selectedIds.includes(product.id)) {
       setSelectedIds((current) => current.filter((id) => id !== product.id));
+
+      if (!manualLayout.current && selectedIds.length - 1 <= 1) {
+        setLayout("single");
+      }
 
       return;
     }
@@ -130,6 +137,10 @@ export function ImageStudio({ products }: ImageStudioProps) {
         : { ...current, [product.id]: String(product.recommendedPrice) },
     );
     setSelectedIds((current) => [...current, product.id]);
+
+    if (!manualLayout.current && selectedIds.length + 1 >= 2) {
+      setLayout("collage");
+    }
   };
 
   const exportImage = async (mode: "download" | "share") => {
@@ -226,6 +237,8 @@ export function ImageStudio({ products }: ImageStudioProps) {
                   onPress={() => {
                     setSelectedIds([]);
                     setPrices({});
+                    manualLayout.current = false;
+                    setLayout("single");
                   }}
                 >
                   Clear
@@ -246,6 +259,7 @@ export function ImageStudio({ products }: ImageStudioProps) {
             <ul className="grid max-h-72 grid-cols-1 gap-2 overflow-y-auto pr-1 sm:grid-cols-2">
               {visibleProducts.map((product) => {
                 const selectedIndex = selectedIds.indexOf(product.id);
+                const selectable = Boolean(product.imageUrl);
 
                 return (
                   <li key={product.id}>
@@ -254,7 +268,8 @@ export function ImageStudio({ products }: ImageStudioProps) {
                         selectedIndex >= 0
                           ? "border-accent bg-accent-soft"
                           : "border-separator hover:border-accent-strong hover:bg-surface-secondary"
-                      }`}
+                      } ${selectable ? "" : "cursor-not-allowed opacity-50 hover:border-separator hover:bg-transparent"}`}
+                      disabled={!selectable}
                       type="button"
                       onClick={() => toggleProduct(product)}
                     >
@@ -279,11 +294,16 @@ export function ImageStudio({ products }: ImageStudioProps) {
                           {product.brand ?? "Unbranded"}
                         </span>
                       </span>
-                      {selectedIndex >= 0 ? (
+                      {selectable && selectedIndex >= 0 ? (
                         <span className="shrink-0 rounded-full bg-accent px-2 py-0.5 font-mono text-xs font-semibold text-accent-foreground">
                           {selectedIndex + 1}
                         </span>
                       ) : null}
+                      {selectable ? null : (
+                        <span className="shrink-0 font-mono text-[9px] font-semibold uppercase tracking-[0.1em] text-muted">
+                          No image
+                        </span>
+                      )}
                     </button>
                   </li>
                 );
@@ -361,7 +381,10 @@ export function ImageStudio({ products }: ImageStudioProps) {
                 <select
                   className={selectClass}
                   value={layout}
-                  onChange={(event) => setLayout(event.target.value as Layout)}
+                  onChange={(event) => {
+                    manualLayout.current = true;
+                    setLayout(event.target.value as Layout);
+                  }}
                 >
                   <option value="single">Single product</option>
                   <option value="collage">Collage</option>
@@ -436,6 +459,13 @@ export function ImageStudio({ products }: ImageStudioProps) {
           {layout === "collage" && selectedItems.length > COLLAGE_MAX ? (
             <p className="text-xs text-muted">
               Collage shows the first {COLLAGE_MAX} selected products.
+            </p>
+          ) : null}
+
+          {layout === "single" && selectedItems.length > 1 ? (
+            <p className="text-xs text-muted">
+              Single layout shows the first product only. Switch Composition to
+              Collage to show all selected products.
             </p>
           ) : null}
 

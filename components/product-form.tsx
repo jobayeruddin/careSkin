@@ -17,6 +17,8 @@ import {
   updateProduct,
   type ProductFormState,
 } from "@/lib/actions/products";
+import { useAdminMode } from "@/components/admin-mode";
+import { CategorySelect } from "@/components/category-select";
 
 const initialState: ProductFormState = { message: null, success: null };
 
@@ -26,6 +28,7 @@ interface ProductFormProps {
 }
 
 export function ProductForm({ categories, product }: ProductFormProps) {
+  const { adminMode } = useAdminMode();
   const [state, formAction, pending] = useActionState(
     product ? updateProduct : createProduct,
     initialState,
@@ -75,21 +78,10 @@ export function ProductForm({ categories, product }: ProductFormProps) {
             <Input />
           </TextField>
 
-          <label className="flex flex-col gap-2">
-            <span className="mono-label">Category</span>
-            <select
-              className="select-base"
-              defaultValue={product?.category_id ?? ""}
-              name="category_id"
-            >
-              <option value="">Uncategorized</option>
-              {categories.map((category) => (
-                <option key={category.id} value={category.id}>
-                  {category.name}
-                </option>
-              ))}
-            </select>
-          </label>
+          <CategorySelect
+            categories={categories}
+            defaultValue={product?.category_id ?? ""}
+          />
         </div>
 
         <TextField
@@ -111,23 +103,27 @@ export function ProductForm({ categories, product }: ProductFormProps) {
             </h2>
           </div>
           <span className="rounded-full border border-separator px-2.5 py-1 font-mono text-[9px] font-semibold uppercase tracking-[0.12em] text-muted">
-            Admin Mode only
+            {adminMode ? "Admin mode" : "Cost hidden"}
           </span>
         </div>
 
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          <label className="flex flex-col gap-2">
-            <span className="mono-label">Buying cost *</span>
-            <input
-              required
-              className="number-input"
-              defaultValue={product?.cost_price ?? ""}
-              min={0}
-              name="cost_price"
-              step="0.01"
-              type="number"
-            />
-          </label>
+          {adminMode || !product ? (
+            <label className="flex flex-col gap-2">
+              <span className="mono-label">Buying cost *</span>
+              <input
+                required
+                className="number-input"
+                defaultValue={product?.cost_price ?? ""}
+                min={0}
+                name="cost_price"
+                step="0.01"
+                type="number"
+              />
+            </label>
+          ) : (
+            <input name="cost_price" type="hidden" value={product.cost_price} />
+          )}
 
           <label className="flex flex-col gap-2">
             <span className="mono-label">Minimum selling price *</span>

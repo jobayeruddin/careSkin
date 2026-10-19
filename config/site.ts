@@ -35,6 +35,10 @@ export const siteConfig = {
       href: "/image-studio",
     },
     {
+      label: "Categories",
+      href: "/settings/categories",
+    },
+    {
       label: "Users",
       href: "/settings/users",
       supervisorOnly: true,

@@ -83,40 +83,42 @@ export function ProductCard({ item }: { item: CatalogItem }) {
           SKU {product.sku}
         </p>
 
-        {adminMode ? (
-          <div className="flex flex-col gap-1.5 border-t border-separator pt-3 text-sm">
+        <div className="flex flex-col gap-1.5 border-t border-separator pt-3 text-sm">
+          <FinancialRow
+            label="Sell range"
+            value={`${formatMoney(product.min_price)} – ${formatMoney(product.max_price)}`}
+          />
+          <FinancialRow
+            label="Recommended"
+            value={formatMoney(product.recommended_price)}
+          />
+          {product.promo_price != null ? (
             <FinancialRow
-              label="Cost"
-              value={formatMoney(product.cost_price)}
+              label="Promo"
+              value={formatMoney(product.promo_price)}
             />
-            <FinancialRow
-              label="Sell range"
-              value={`${formatMoney(product.min_price)} – ${formatMoney(product.max_price)}`}
-            />
-            <FinancialRow
-              label="Recommended"
-              value={formatMoney(product.recommended_price)}
-            />
-            {product.promo_price != null ? (
+          ) : null}
+          {adminMode ? (
+            <>
               <FinancialRow
-                label="Promo"
-                value={formatMoney(product.promo_price)}
+                label="Cost"
+                value={formatMoney(product.cost_price)}
               />
-            ) : null}
-            <FinancialRow
-              label="Est. profit"
-              value={formatMoney(
-                profitOf(product.cost_price, product.recommended_price),
-              )}
-            />
-            <FinancialRow
-              label="Margin"
-              value={formatPercent(
-                marginOf(product.cost_price, product.recommended_price),
-              )}
-            />
-          </div>
-        ) : null}
+              <FinancialRow
+                label="Est. profit"
+                value={formatMoney(
+                  profitOf(product.cost_price, product.recommended_price),
+                )}
+              />
+              <FinancialRow
+                label="Margin"
+                value={formatPercent(
+                  marginOf(product.cost_price, product.recommended_price),
+                )}
+              />
+            </>
+          ) : null}
+        </div>
       </CardContent>
     </Card>
   );

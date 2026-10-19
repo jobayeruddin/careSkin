@@ -291,49 +291,52 @@ export function ProductDetail({
               </CardTitle>
             </CardHeader>
             <CardContent>
-              {adminMode ? (
-                <div className="flex flex-col divide-y divide-separator text-sm">
-                  <FinancialRow
-                    label="Buying cost"
-                    value={formatMoney(product.cost_price)}
-                  />
-                  <FinancialRow
-                    label="Minimum selling price"
-                    value={formatMoney(product.min_price)}
-                  />
-                  <FinancialRow
-                    label="Maximum selling price"
-                    value={formatMoney(product.max_price)}
-                  />
-                  <FinancialRow
-                    label="Recommended price"
-                    value={formatMoney(product.recommended_price)}
-                  />
-                  <FinancialRow
-                    label="Promotional price"
-                    value={
-                      product.promo_price != null
-                        ? formatMoney(product.promo_price)
-                        : "Not set"
-                    }
-                  />
-                  <FinancialRow
-                    label="Est. profit (recommended)"
-                    value={formatMoney(
-                      profitOf(product.cost_price, product.recommended_price),
-                    )}
-                  />
-                  <FinancialRow
-                    label="Gross margin (recommended)"
-                    value={formatPercent(
-                      marginOf(product.cost_price, product.recommended_price),
-                    )}
-                  />
-                </div>
-              ) : (
-                <p className="text-sm text-muted">
-                  Financial details are hidden. Enable Admin Mode from the menu
-                  drawer to see costs, price limits and margins.
+              <div className="flex flex-col divide-y divide-separator text-sm">
+                <FinancialRow
+                  label="Minimum selling price"
+                  value={formatMoney(product.min_price)}
+                />
+                <FinancialRow
+                  label="Maximum selling price"
+                  value={formatMoney(product.max_price)}
+                />
+                <FinancialRow
+                  label="Recommended price"
+                  value={formatMoney(product.recommended_price)}
+                />
+                <FinancialRow
+                  label="Promotional price"
+                  value={
+                    product.promo_price != null
+                      ? formatMoney(product.promo_price)
+                      : "Not set"
+                  }
+                />
+                {adminMode ? (
+                  <>
+                    <FinancialRow
+                      label="Buying cost"
+                      value={formatMoney(product.cost_price)}
+                    />
+                    <FinancialRow
+                      label="Est. profit (recommended)"
+                      value={formatMoney(
+                        profitOf(product.cost_price, product.recommended_price),
+                      )}
+                    />
+                    <FinancialRow
+                      label="Gross margin (recommended)"
+                      value={formatPercent(
+                        marginOf(product.cost_price, product.recommended_price),
+                      )}
+                    />
+                  </>
+                ) : null}
+              </div>
+              {adminMode ? null : (
+                <p className="mt-3 text-xs leading-5 text-muted">
+                  Buying cost, estimated profit and gross margin are hidden.
+                  Enable Admin Mode from the account menu to see them.
                 </p>
               )}
             </CardContent>
