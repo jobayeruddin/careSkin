@@ -155,6 +155,7 @@ html {
 }
 
 body {
+	overflow-x: clip;
 	background: var(--background);
 	color: var(--foreground);
 }
@@ -226,6 +227,7 @@ select option {
 
 	.page-title {
 		@apply text-3xl font-medium tracking-[-0.035em] sm:text-4xl;
+		overflow-wrap: anywhere;
 	}
 
 	.page-subtitle {
@@ -299,7 +301,11 @@ select option {
 	.ambient-glow::before {
 		position: absolute;
 		z-index: -1;
-		inset: 0;
+		top: 0;
+		bottom: 0;
+		left: 50%;
+		width: 100vw;
+		transform: translateX(-50%);
 		background:
 			radial-gradient(
 				56rem 32rem at 12% 0%,

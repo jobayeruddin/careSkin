@@ -16,6 +16,7 @@ import {
 } from "@heroui/react";
 
 import { useAdminMode } from "@/components/admin-mode";
+import { ImageUploadField } from "@/components/image-upload-field";
 import { SubmitButton } from "@/components/submit-button";
 import {
   addProductImages,
@@ -31,6 +32,7 @@ import { formatMoney, formatPercent, marginOf, profitOf } from "@/lib/format";
 export interface ProductImageItem {
   image: ProductImage;
   url: string | null;
+  downloadUrl: string | null;
 }
 
 interface ProductDetailProps {
@@ -144,7 +146,7 @@ export function ProductDetail({
               </div>
             ) : (
               <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3">
-                {images.map(({ image, url }, index) => (
+                {images.map(({ image, url, downloadUrl }, index) => (
                   <li
                     key={image.id}
                     className="flex flex-col gap-2 rounded-lg border border-separator bg-surface-secondary/50 p-2"
@@ -163,6 +165,16 @@ export function ProductDetail({
                           Missing
                         </div>
                       )}
+
+                      {downloadUrl ? (
+                        <a
+                          className="absolute right-2 top-2 rounded-full border border-separator bg-background/90 px-2.5 py-1 text-[11px] font-semibold text-foreground shadow-surface backdrop-blur transition-colors hover:border-accent-strong hover:bg-surface-secondary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus"
+                          href={downloadUrl}
+                          title="Download image"
+                        >
+                          Download
+                        </a>
+                      ) : null}
                     </div>
 
                     <div className="flex flex-wrap items-center gap-1">
@@ -256,14 +268,7 @@ export function ProductDetail({
               action={uploadAction}
               className="flex flex-col gap-3 border-t border-separator pt-4"
             >
-              <input
-                key={images.length}
-                multiple
-                accept="image/png,image/jpeg,image/webp,image/gif"
-                className="file-input"
-                name="images"
-                type="file"
-              />
+              <ImageUploadField key={images.length} />
               <Button
                 className="self-start"
                 isDisabled={uploadPending}

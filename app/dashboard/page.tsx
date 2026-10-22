@@ -35,7 +35,7 @@ export default async function DashboardPage() {
   return (
     <div className="ambient-glow flex flex-col gap-8 py-10 lg:py-12">
       <header className="reveal flex flex-wrap items-end justify-between gap-5">
-        <div>
+        <div className="min-w-0">
           <p className="eyebrow">Dashboard / Overview</p>
           <h1 className="page-title mt-2">
             Hello, {profile.full_name || profile.email}

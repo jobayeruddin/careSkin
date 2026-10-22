@@ -19,6 +19,7 @@ import {
 } from "@/lib/actions/products";
 import { useAdminMode } from "@/components/admin-mode";
 import { CategorySelect } from "@/components/category-select";
+import { ImageUploadField } from "@/components/image-upload-field";
 
 const initialState: ProductFormState = { message: null, success: null };
 
@@ -204,13 +205,7 @@ export function ProductForm({ categories, product }: ProductFormProps) {
             Select one or more photos. The first becomes the primary image; you
             can reorder later on the product page.
           </p>
-          <input
-            multiple
-            accept="image/png,image/jpeg,image/webp,image/gif"
-            className="file-input"
-            name="images"
-            type="file"
-          />
+          <ImageUploadField />
         </section>
       ) : null}
 

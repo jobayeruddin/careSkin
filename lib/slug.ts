@@ -1,4 +1,4 @@
-export function slugify(value: string): string {
+export function slugify(value: string, fallback = "category"): string {
   const slug = value
     .normalize("NFKD")
     .replace(/[\u0300-\u036f]/g, "")
@@ -7,5 +7,5 @@ export function slugify(value: string): string {
     .replace(/^-+|-+$/g, "")
     .slice(0, 60);
 
-  return slug || "category";
+  return slug || fallback;
 }
